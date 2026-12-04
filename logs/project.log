@@ -1,0 +1,260 @@
+2026-12-03 17:43:54,158 | INFO | __main__ | Loading income data for each company
+2026-12-03 17:43:54,175 | INFO | __main__ | Preprocessing income data for all companies
+2026-12-03 17:43:54,415 | INFO | __main__ | Checking for missing values and duplicates in all preprocessed datasets
+2026-12-03 17:43:54,415 | INFO | __main__ | Income data:
+2026-12-03 17:43:54,416 | INFO | __main__ | Missing values:
+2026-12-03 17:43:54,416 | INFO | __main__ | Date                 0
+Total Revenue        0
+Cost of Revenue      0
+Gross Profit         0
+Operating Expense    0
+Operating Income     0
+Interest Expense     0
+Tax Provision        0
+Net Income           0
+Ticker               0
+dtype: int64
+2026-12-03 17:43:54,419 | INFO | __main__ | Duplicate rows:
+2026-12-03 17:43:54,420 | INFO | __main__ | 0
+2026-12-03 17:43:54,420 | INFO | __main__ | Income data column types:
+2026-12-03 17:43:54,421 | INFO | __main__ | Date                 datetime64[ns]
+Total Revenue                 int64
+Cost of Revenue               int64
+Gross Profit                  int64
+Operating Expense             int64
+Operating Income              int64
+Interest Expense              int64
+Tax Provision                 int64
+Net Income                    int64
+Ticker                       string
+dtype: object
+2026-12-03 17:43:54,422 | INFO | __main__ | Saving the cleaned and processed income data to a CSV file
+2026-12-03 17:51:58,113 | INFO | __main__ | Loading the all_analysis_data_database dataframe
+2026-12-03 17:51:58,120 | INFO | __main__ | Creating the data/database directory
+2026-12-03 17:51:58,121 | INFO | __main__ | Connecting to the fundamental_analysis database
+2026-12-03 17:51:58,365 | INFO | __main__ | Creating the company_info table
+2026-12-03 17:51:58,396 | INFO | __main__ | Inserting company information into the company_info table
+2026-12-03 17:51:58,456 | INFO | __main__ | Creating the all_analysis_data table
+2026-12-03 17:51:58,457 | INFO | __main__ | Inserting data rows from all_analysis_data_database csv file into the all_analysis_data table
+2026-12-03 17:51:58,508 | ERROR | __main__ | Failed to insert data rows from all_analysis_data_database csv file into the all_analysis_data table
+Traceback (most recent call last):
+  File "d:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\src\fundamental_analysis_and_earnings_modeling\database_creation.py", line 102, in <module>
+    con.execute(
+    ~~~~~~~~~~~^
+        "INSERT INTO all_analysis_data (Date, Ticker, \"Total Revenue\", \"Cost of Revenue\", \"Gross Profit\", \"Operating Expense\", \"Operating Income\", \"Interest Expense\", \"Tax Provision\", \"Net Income\", Gross_Profit_Margin, Operating_Profit_Margin, Net_Profit_Margin, Cost_of_Revenue_Ratio, Operating_Expense_Ratio, Interest_Expense_Ratio, Tax_Provision_Ratio, \"Operating Cash Flow\", \"Free Cash Flow\", Cash_Conversion_Ratio, Free_Cash_Flow_Ratio) " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "ANTI JOIN all_analysis_data AS existing ON csv.Ticker = existing.Ticker AND csv.Date = existing.Date " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "QUALIFY row_number() OVER (PARTITION BY csv.Ticker, csv.Date ORDER BY csv.Ticker) = 1;")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Table "csv" does not have a column named "Gross_Profit_Margin"
+
+Candidate bindings: : "Gross Profit"
+
+LINE 1: ...."Interest Expense", csv."Tax Provision", csv."Net Income", csv.Gross_Profit_Margin, csv.Operating_Profit_Margin, csv...
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03 17:52:44,435 | INFO | __main__ | Loading the all_analysis_data_database dataframe
+2026-12-03 17:52:44,444 | INFO | __main__ | Creating the data/database directory
+2026-12-03 17:52:44,444 | INFO | __main__ | Connecting to the fundamental_analysis database
+2026-12-03 17:52:44,501 | INFO | __main__ | Creating the company_info table
+2026-12-03 17:52:44,503 | INFO | __main__ | Inserting company information into the company_info table
+2026-12-03 17:52:44,516 | INFO | __main__ | Creating the all_analysis_data table
+2026-12-03 17:52:44,517 | INFO | __main__ | Inserting data rows from all_analysis_data_database csv file into the all_analysis_data table
+2026-12-03 17:52:44,533 | ERROR | __main__ | Failed to insert data rows from all_analysis_data_database csv file into the all_analysis_data table
+Traceback (most recent call last):
+  File "d:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\src\fundamental_analysis_and_earnings_modeling\database_creation.py", line 91, in <module>
+    con.execute(
+    ~~~~~~~~~~~^
+        "INSERT INTO all_analysis_data (Date, Ticker, \"Total Revenue\", \"Cost of Revenue\", \"Gross Profit\", \"Operating Expense\", \"Operating Income\", \"Interest Expense\", \"Tax Provision\", \"Net Income\", Gross_Profit_Margin, Operating_Profit_Margin, Net_Profit_Margin, Cost_of_Revenue_Ratio, Operating_Expense_Ratio, Interest_Expense_Ratio, Tax_Provision_Ratio, \"Operating Cash Flow\", \"Free Cash Flow\", Cash_Conversion_Ratio, Free_Cash_Flow_Ratio) " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "ANTI JOIN all_analysis_data AS existing ON csv.Ticker = existing.Ticker AND csv.Date = existing.Date " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "QUALIFY row_number() OVER (PARTITION BY csv.Ticker, csv.Date ORDER BY csv.Ticker) = 1;")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Table "csv" does not have a column named "Gross_Profit_Margin"
+
+Candidate bindings: : "Gross Profit"
+
+LINE 1: ...."Interest Expense", csv."Tax Provision", csv."Net Income", csv.Gross_Profit_Margin, csv.Operating_Profit_Margin, csv...
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03 17:53:12,637 | INFO | __main__ | Loading the all_analysis_data_database dataframe
+2026-12-03 17:53:12,650 | INFO | __main__ | Creating the data/database directory
+2026-12-03 17:53:12,651 | INFO | __main__ | Connecting to the fundamental_analysis database
+2026-12-03 17:53:12,703 | INFO | __main__ | Creating the company_info table
+2026-12-03 17:53:12,706 | INFO | __main__ | Inserting company information into the company_info table
+2026-12-03 17:53:12,716 | INFO | __main__ | Creating the all_analysis_data table
+2026-12-03 17:53:12,717 | INFO | __main__ | Inserting data rows from all_analysis_data_database csv file into the all_analysis_data table
+2026-12-03 17:53:12,739 | ERROR | __main__ | Failed to insert data rows from all_analysis_data_database csv file into the all_analysis_data table
+Traceback (most recent call last):
+  File "d:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\src\fundamental_analysis_and_earnings_modeling\database_creation.py", line 91, in <module>
+    con.execute(
+    ~~~~~~~~~~~^
+        "INSERT INTO all_analysis_data (Date, Ticker, \"Total Revenue\", \"Cost of Revenue\", \"Gross Profit\", \"Operating Expense\", \"Operating Income\", \"Interest Expense\", \"Tax Provision\", \"Net Income\", Gross_Profit_Margin, Operating_Profit_Margin, Net_Profit_Margin, Cost_of_Revenue_Ratio, Operating_Expense_Ratio, Interest_Expense_Ratio, Tax_Provision_Ratio, \"Operating Cash Flow\", \"Free Cash Flow\", Cash_Conversion_Ratio, Free_Cash_Flow_Ratio) " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "ANTI JOIN all_analysis_data AS existing ON csv.Ticker = existing.Ticker AND csv.Date = existing.Date " \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "QUALIFY row_number() OVER (PARTITION BY csv.Ticker, csv.Date ORDER BY csv.Ticker) = 1;")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Table "csv" does not have a column named "Gross_Profit_Margin"
+
+Candidate bindings: : "Gross Profit"
+
+LINE 1: ...."Interest Expense", csv."Tax Provision", csv."Net Income", csv.Gross_Profit_Margin, csv.Operating_Profit_Margin, csv...
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03 17:55:20,362 | INFO | __main__ | Loading the all_analysis_data_database dataframe
+2026-12-03 17:55:20,371 | INFO | __main__ | Creating the data/database directory
+2026-12-03 17:55:20,371 | INFO | __main__ | Connecting to the fundamental_analysis database
+2026-12-03 17:55:20,430 | INFO | __main__ | Creating the company_info table
+2026-12-03 17:55:20,432 | INFO | __main__ | Inserting company information into the company_info table
+2026-12-03 17:55:20,446 | INFO | __main__ | Creating the all_analysis_data table
+2026-12-03 17:55:20,448 | INFO | __main__ | Inserting data rows from all_analysis_data_database csv file into the all_analysis_data table
+2026-12-03 18:01:30,360 | INFO | __main__ | Loading regression data for each company
+2026-12-03 18:01:30,457 | INFO | __main__ | Preprocessing and formatting regression data for all companies
+2026-12-03 18:01:30,554 | INFO | __main__ | Initial shape of regression data for ticker: WMT
+2026-12-03 18:01:30,554 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,554 | INFO | __main__ | Missing values for ticker: WMT
+2026-12-03 18:01:30,555 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,556 | INFO | __main__ | Duplicate rows for ticker: WMT
+2026-12-03 18:01:30,560 | INFO | __main__ | 0
+2026-12-03 18:01:30,562 | INFO | __main__ | Shape of cleaned regression data for ticker: WMT
+2026-12-03 18:01:30,562 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,562 | INFO | __main__ | Missing values after cleaning for ticker: WMT
+2026-12-03 18:01:30,562 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,563 | INFO | __main__ | Duplicate rows after cleaning for ticker: WMT
+2026-12-03 18:01:30,564 | INFO | __main__ | 0
+2026-12-03 18:01:30,564 | INFO | __main__ | Data types of columns for ticker: WMT
+2026-12-03 18:01:30,564 | INFO | __main__ | Total Revenue        int64
+Cost of Revenue      int64
+Operating Expense    int64
+Interest Expense     int64
+Net Income           int64
+dtype: object
+2026-12-03 18:01:30,619 | INFO | __main__ | Initial shape of regression data for ticker: COST
+2026-12-03 18:01:30,620 | INFO | __main__ | (82, 5)
+2026-12-03 18:01:30,620 | INFO | __main__ | Missing values for ticker: COST
+2026-12-03 18:01:30,621 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     7
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,622 | INFO | __main__ | Duplicate rows for ticker: COST
+2026-12-03 18:01:30,624 | INFO | __main__ | 2
+2026-12-03 18:01:30,627 | INFO | __main__ | Shape of cleaned regression data for ticker: COST
+2026-12-03 18:01:30,627 | INFO | __main__ | (73, 5)
+2026-12-03 18:01:30,627 | INFO | __main__ | Missing values after cleaning for ticker: COST
+2026-12-03 18:01:30,627 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,628 | INFO | __main__ | Duplicate rows after cleaning for ticker: COST
+2026-12-03 18:01:30,629 | INFO | __main__ | 0
+2026-12-03 18:01:30,629 | INFO | __main__ | Data types of columns for ticker: COST
+2026-12-03 18:01:30,630 | INFO | __main__ | Total Revenue          int64
+Cost of Revenue        int64
+Operating Expense      int64
+Interest Expense     float64
+Net Income             int64
+dtype: object
+2026-12-03 18:01:30,678 | INFO | __main__ | Initial shape of regression data for ticker: DG
+2026-12-03 18:01:30,678 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,678 | INFO | __main__ | Missing values for ticker: DG
+2026-12-03 18:01:30,679 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,680 | INFO | __main__ | Duplicate rows for ticker: DG
+2026-12-03 18:01:30,681 | INFO | __main__ | 0
+2026-12-03 18:01:30,682 | INFO | __main__ | Shape of cleaned regression data for ticker: DG
+2026-12-03 18:01:30,682 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,682 | INFO | __main__ | Missing values after cleaning for ticker: DG
+2026-12-03 18:01:30,683 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,684 | INFO | __main__ | Duplicate rows after cleaning for ticker: DG
+2026-12-03 18:01:30,685 | INFO | __main__ | 0
+2026-12-03 18:01:30,685 | INFO | __main__ | Data types of columns for ticker: DG
+2026-12-03 18:01:30,686 | INFO | __main__ | Total Revenue        int64
+Cost of Revenue      int64
+Operating Expense    int64
+Interest Expense     int64
+Net Income           int64
+dtype: object
+2026-12-03 18:01:30,733 | INFO | __main__ | Initial shape of regression data for ticker: DLTR
+2026-12-03 18:01:30,733 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,734 | INFO | __main__ | Missing values for ticker: DLTR
+2026-12-03 18:01:30,734 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,735 | INFO | __main__ | Duplicate rows for ticker: DLTR
+2026-12-03 18:01:30,736 | INFO | __main__ | 0
+2026-12-03 18:01:30,738 | INFO | __main__ | Shape of cleaned regression data for ticker: DLTR
+2026-12-03 18:01:30,738 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,738 | INFO | __main__ | Missing values after cleaning for ticker: DLTR
+2026-12-03 18:01:30,738 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,739 | INFO | __main__ | Duplicate rows after cleaning for ticker: DLTR
+2026-12-03 18:01:30,740 | INFO | __main__ | 0
+2026-12-03 18:01:30,741 | INFO | __main__ | Data types of columns for ticker: DLTR
+2026-12-03 18:01:30,741 | INFO | __main__ | Total Revenue        int64
+Cost of Revenue      int64
+Operating Expense    int64
+Interest Expense     int64
+Net Income           int64
+dtype: object
+2026-12-03 18:01:30,788 | INFO | __main__ | Initial shape of regression data for ticker: TGT
+2026-12-03 18:01:30,788 | INFO | __main__ | (79, 5)
+2026-12-03 18:01:30,788 | INFO | __main__ | Missing values for ticker: TGT
+2026-12-03 18:01:30,788 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     9
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,789 | INFO | __main__ | Duplicate rows for ticker: TGT
+2026-12-03 18:01:30,790 | INFO | __main__ | 0
+2026-12-03 18:01:30,792 | INFO | __main__ | Shape of cleaned regression data for ticker: TGT
+2026-12-03 18:01:30,792 | INFO | __main__ | (70, 5)
+2026-12-03 18:01:30,792 | INFO | __main__ | Missing values after cleaning for ticker: TGT
+2026-12-03 18:01:30,793 | INFO | __main__ | Total Revenue        0
+Cost of Revenue      0
+Operating Expense    0
+Interest Expense     0
+Net Income           0
+dtype: int64
+2026-12-03 18:01:30,794 | INFO | __main__ | Duplicate rows after cleaning for ticker: TGT
+2026-12-03 18:01:30,795 | INFO | __main__ | 0
+2026-12-03 18:01:30,795 | INFO | __main__ | Data types of columns for ticker: TGT
+2026-12-03 18:01:30,795 | INFO | __main__ | Total Revenue          int64
+Cost of Revenue        int64
+Operating Expense      int64
+Interest Expense     float64
+Net Income             int64
+dtype: object
