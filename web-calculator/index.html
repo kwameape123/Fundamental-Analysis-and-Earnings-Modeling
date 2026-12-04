@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Income Margin Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #667085;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd2d8;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #245b8f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #19436c;
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            text-align: center;
+            background: #edf5fb;
+            border-radius: 8px;
+        }
+
+        .result p {
+            margin: 0 0 8px;
+            color: #52616b;
+        }
+
+        .result h1 {
+            margin: 0;
+            color: #245b8f;
+            font-size: 32px;
+        }
+
+        .error {
+            color: #b42318;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #667085;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Net Income Margin Predictor</h2>
+
+    <p class="description">
+        Estimate net income margin using company-specific
+        regression models.
+    </p>
+
+    <label for="company">Select Company</label>
+
+    <select id="company">
+        <option value="COST">Costco (COST)</option>
+        <option value="WMT">Walmart (WMT)</option>
+        <option value="TGT">Target (TGT)</option>
+        <option value="DG">Dollar General (DG)</option>
+        <option value="DLTR">Dollar Tree (DLTR)</option>
+    </select>
+
+    <label for="cogs">Cost of Revenue Ratio (%)</label>
+    <input type="number" id="cogs" step="any" value="77.77">
+
+    <label for="opex">Operating Expense Ratio (%)</label>
+    <input type="number" id="opex" step="any" value="13.5">
+
+    <label for="interest">Interest Expense Ratio (%)</label>
+    <input type="number" id="interest" step="any" value="0.1">
+
+    <button onclick="calculateMargin()">
+        Calculate Net Income Margin
+    </button>
+
+    <div class="result" aria-live="polite">
+        <p>Predicted Net Income Margin</p>
+        <h1 id="prediction">--</h1>
+    </div>
+
+    <p id="error" class="error"></p>
+
+    <div class="note">
+        Note: All input values are expressed in percentage
+        points, not decimal ratios. Predictions are based
+        on the estimated company-specific regression models.
+    </div>
+
+</div>
+
+<script>
+
+    // Company-specific regression coefficients
+    const models = {
+
+        WMT: {
+            intercept: 27.6099,
+            cogs: -0.2162,
+            opex: -0.3871,
+            interest: -1.0915
+        },
+
+        COST: {
+            intercept: 93.2675,
+            cogs: -0.9328,
+            opex: -0.9830,
+            interest: -2.5297
+        },
+
+        TGT: {
+            intercept: 71.8129,
+            cogs: -0.7073,
+            opex: -0.7246,
+            interest: -1.4889
+        },
+
+        DG: {
+            intercept: 64.8739,
+            cogs: -0.6808,
+            opex: -0.5357,
+            interest: -0.7848
+        },
+
+        DLTR: {
+            intercept: 59.1296,
+            cogs: -0.5720,
+            opex: -0.6225,
+            interest: -0.4619
+        }
+    };
+
+    function calculateMargin() {
+
+        const company =
+            document.getElementById("company").value;
+
+        const cogs =
+            document.getElementById("cogs").value;
+
+        const opex =
+            document.getElementById("opex").value;
+
+        const interest =
+            document.getElementById("interest").value;
+
+        const error =
+            document.getElementById("error");
+
+        const prediction =
+            document.getElementById("prediction");
+
+        // Validate inputs
+        if (
+            cogs.trim() === "" ||
+            opex.trim() === "" ||
+            interest.trim() === "" ||
+            !Number.isFinite(Number(cogs)) ||
+            !Number.isFinite(Number(opex)) ||
+            !Number.isFinite(Number(interest))
+        ) {
+            error.textContent = "Please enter valid numbers.";
+            prediction.textContent = "--";
+            return;
+        }
+
+        error.textContent = "";
+
+        // Retrieve the selected company's coefficients
+        const model = models[company];
+
+        // Calculate predicted net income margin
+        const result =
+            model.intercept +
+            model.cogs * Number(cogs) +
+            model.opex * Number(opex) +
+            model.interest * Number(interest);
+
+        prediction.textContent = result.toFixed(2) + "%";
+    }
+
+    // Calculate an initial prediction when the page loads
+    calculateMargin();
+
+</script>
+
+</body>
+</html>
