@@ -258,3 +258,102 @@ Operating Expense      int64
 Interest Expense     float64
 Net Income             int64
 dtype: object
+2026-12-05 16:26:50,187 | INFO | __main__ | Loading income data for each company
+2026-12-05 16:26:50,281 | INFO | __main__ | Preprocessing income data for all companies
+2026-12-05 16:26:50,356 | ERROR | __main__ | Failed to preprocess income data for all companies
+Traceback (most recent call last):
+  File "d:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\src\fundamentals\analysis_data_prep.py", line 46, in <module>
+    income_data = set_dtype(income_data, "Date", "datetime64[ns]")
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\src\Utils\data_clean.py", line 86, in set_dtype
+    df[column] = df[column].astype(dtype)
+                 ~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\generic.py", line 6781, in astype
+    new_data = self._mgr.astype(dtype=dtype, errors=errors)
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\internals\managers.py", line 632, in astype
+    return self.apply("astype", dtype=dtype, errors=errors)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\internals\managers.py", line 456, in apply
+    applied = getattr(b, f)(**kwargs)
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\internals\blocks.py", line 623, in astype
+    new_values = astype_array_safe(values, dtype, errors=errors)
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\dtypes\astype.py", line 245, in astype_array_safe
+    new_values = astype_array(values, dtype, copy=copy)
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\dtypes\astype.py", line 187, in astype_array
+    values = values.astype(dtype, copy=copy)
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\string_arrow.py", line 391, in astype
+    return super().astype(dtype, copy=copy)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\base.py", line 917, in astype
+    return DatetimeArray._from_sequence(self, dtype=dtype, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\datetimes.py", line 319, in _from_sequence
+    return cls._from_sequence_not_strict(scalars, dtype=dtype, copy=copy)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\datetimes.py", line 357, in _from_sequence_not_strict
+    subarr, tz = _sequence_to_dt64(
+                 ~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        out_unit=unit,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\datetimes.py", line 2675, in _sequence_to_dt64
+    converted, inferred_tz = objects_to_datetime64(
+                             ~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<2 lines>...
+        out_unit=out_unit,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\projects\Capstone Project\Fundamental-Analysis-and-Earnings-Modeling\.venv-1\Lib\site-packages\pandas\core\arrays\datetimes.py", line 2820, in objects_to_datetime64
+    result, tz_parsed = tslib.array_to_datetime(
+                        ~~~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<4 lines>...
+        creso=abbrev_to_npy_unit(out_unit),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "pandas/_libs/tslib.pyx", line 364, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 600, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 555, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslibs/conversion.pyx", line 839, in pandas._libs.tslibs.conversion.convert_str_to_tsobject
+  File "pandas/_libs/tslibs/parsing.pyx", line 329, in pandas._libs.tslibs.parsing.parse_datetime_string
+  File "pandas/_libs/tslibs/parsing.pyx", line 705, in pandas._libs.tslibs.parsing.dateutil_parse
+pandas._libs.tslibs.parsing.DateParseError: Unknown datetime string format, unable to parse: ttm
+2026-12-05 16:27:57,722 | INFO | __main__ | Loading income data for each company
+2026-12-05 16:27:57,764 | INFO | __main__ | Preprocessing income data for all companies
+2026-12-05 16:27:57,970 | INFO | __main__ | Checking for missing values and duplicates in all preprocessed datasets
+2026-12-05 16:27:57,971 | INFO | __main__ | Income data:
+2026-12-05 16:27:57,971 | INFO | __main__ | Missing values:
+2026-12-05 16:27:57,972 | INFO | __main__ | Date                 0
+Total Revenue        0
+Cost of Revenue      0
+Gross Profit         0
+Operating Expense    0
+Operating Income     0
+Interest Expense     0
+Tax Provision        0
+Net Income           0
+Ticker               0
+dtype: int64
+2026-12-05 16:27:57,974 | INFO | __main__ | Duplicate rows:
+2026-12-05 16:27:57,980 | INFO | __main__ | 0
+2026-12-05 16:27:57,980 | INFO | __main__ | Income data column types:
+2026-12-05 16:27:57,980 | INFO | __main__ | Date                 datetime64[ns]
+Total Revenue                 int64
+Cost of Revenue               int64
+Gross Profit                  int64
+Operating Expense             int64
+Operating Income              int64
+Interest Expense              int64
+Tax Provision                 int64
+Net Income                    int64
+Ticker                       string
+dtype: object
+2026-12-05 16:27:57,982 | INFO | __main__ | Saving the cleaned and processed income data to a CSV file
