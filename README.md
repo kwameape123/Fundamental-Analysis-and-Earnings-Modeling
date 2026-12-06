@@ -77,14 +77,14 @@ Note:- Commit and push project changes to GitHub regularly to keep the local pro
   - Add a ticker column to identify each company's financial records.
   - Combine the cleaned datasets of the five companies into one consolidated dataset.
   - Export the consolidated dataset as a CSV file and save it in the `data/processed/` folder.
-  - Detailed steps for cleaning the five year dataset is presented in [analysis_data_prep](Fundamental-Analysis-and-Earnings-Modeling\src\fundamentals\analysis_data_prep.py)
+  - Detailed steps for cleaning the five year dataset is presented in [analysis_data_prep](src\fundamentals\analysis_data_prep.py)
 - For the twenty-year datasets:
   - Save each cleaned dataset as an individual CSV file in the `data/processed/` folder.
-  - Detailed steps for cleaning the twenty year dataset is presented in [regression_data_prep](Fundamental-Analysis-and-Earnings-Modeling\src\fundamentals\regression_data_prep.py)
+  - Detailed steps for cleaning the twenty year dataset is presented in [regression_data_prep](src\fundamentals\regression_data_prep.py)
 
 At the end of this process, six processed CSV files are available: one consolidated dataset for fundamental analysis and five individual datasets for regression modeling.
 
-![Data Cleaning Workflow](Fundamental-Analysis-and-Earnings-Modeling\image\data_cleaning_workflow.png)
+![Data Cleaning Workflow](image\data_cleaning_workflow.png)
 
 ### Step 8: Create the DuckDB Database
 
@@ -96,7 +96,7 @@ At the end of this process, six processed CSV files are available: one consolida
 - Load the consolidated financial dataset into the `all_analysis_data` table.
 - Use the ticker column to establish the relationship between the two tables.
 - Save the database file in the `data/database/` folder.
-- Detailed steps for cleaning the five year dataset is presented in [database_creation](Fundamental-Analysis-and-Earnings-Modeling\src\fundamentals\database_creation.py)
+- Detailed steps for cleaning the five year dataset is presented in [database_creation](src\fundamentals\database_creation.py)
 
 ### Step 9: Connect the Database to Tableau and Perform Fundamental Analysis
 
@@ -119,7 +119,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 10: Prepare the Regression Datasets and Select the Modeling Variables
 
-[Exploratory Data Analysis](Fundamental-Analysis-and-Earnings-Modeling\notebooks\EDA.ipynb)
+[Exploratory Data Analysis](notebooks\EDA.ipynb)
 - Load the five individual twenty-year processed CSV files into Python using Pandas.
 - Initially, consider Net Income as the dependent variable and the following income statement items as independent variables:
   - Total Revenue
@@ -141,7 +141,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 11: Identify Outliers and Split the Data
 
-[Exploratory Data Analysis](Fundamental-Analysis-and-Earnings-Modeling\notebooks\EDA.ipynb)
+[Machine Learning Data Prep](notebooks\ML.ipynb)
 - Use the Interquartile Range (IQR) method to identify outliers in the Net Income Margin variable.
 - Calculate the first quartile (Q1), third quartile (Q3), and interquartile range (IQR).
 - Calculate the lower and upper boundaries using the following formulas:
@@ -162,7 +162,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 12: Develop and Evaluate the Regression Models
 
-[Regression Modeling](Fundamental-Analysis-and-Earnings-Modeling\notebooks\ML.ipynb)
+[Regression Modeling](notebooks\ML.ipynb)
 - Use the training datasets to develop company-specific regression models.
 - Apply the following regression algorithms:
   - Multiple Linear Regression
@@ -180,7 +180,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 13: Deployment of Regression Models
 
-[Webpage Syntax](Fundamental-Analysis-and-Earnings-Modeling\docs\index.html)
+[Webpage Syntax](docs\index.html)
 The regression model was deployed through an interactive webpage published using GitHub Pages. The following activities were performed:
 - Use HTML and JavaScript, with assistance from ChatGPT, to create an interactive interface for the regression models.
 - Add functionality that allows users to select a company and enter the cost of revenue ratio, operating expense ratio, and interest expense ratio to estimate its net income margin.
@@ -304,7 +304,7 @@ $251 billion dollars and $327 billion dollars highligthed in **figure 2**. Appro
 retail industry is a thin margin sector. Cost of revenue and operating expenses
 consumed majority of the revenue for this period. These top five retailers collectively
 maintain 76.70% to 78.81% and 18.03% to 19.62% cost of revenue ratio
-and operating expense ratio respectively per figure 14. In figure 13, cost of revenue
+and operating expense ratio respectively per **figure 2**. In **figure 1**, cost of revenue
 also refer to as cost of goods sold was $4.06 trillion while operating expenses
 was $954.46 billion. Interest expense and tax provision are a small percentage of
 revenue at less than 2%. It terms of revenue and expenses Walmart and Costco
@@ -314,14 +314,14 @@ Walmart, the largest consumer staples retailer in the United States, generated
 approximately 60.6% of the cumulative revenue recorded by the selected retailers
 from the first quarter of 2022 through the third quarter of 2026. During this
 period, Walmart maintained a cost of revenue ratio ranging between 73.5% and
-76.5% exhibited in figure 15. According the same chart, operating expenses represented
+76.5% exhibited in **figure 3**. According the same chart, operating expenses represented
 its second-largest expense category, accounting for approximately 20%
 to 22.6% of revenue, a range slightly above the cumulative operating expense
 ratio of the selected companies.
 Walmart’s interest expense ratio, however, remained relatively consistent
 with the cumulative ratio. The stability of its cost of revenue and operating
 expense ratios contributed to relatively narrow ranges in its gross profit margin
-and operating profit margin displayed in figure 15, which varied by approximately
+and operating profit margin displayed in **figure 3**, which varied by approximately
 2.6 and 3.23 percentage points, respectively. Net income margin, on the
 other hand, exhibited a range approximately twice as wide as those of gross and
 operating profit margins.
@@ -329,20 +329,14 @@ Although changes in the interest expense ratio could potentially contribute
 to this variation, attributing the volatility of net income margin to interest expense
 would be difficult given its relatively stable trend and narrow range of
 approximately 0.3 percentage points. This suggests that another component of
-the income statement may be contributing to fluctuations in net income during
-specific periods.
+the income statement may be contributing to fluctuations in net income during this
+specific period.
 This observation is further supported by the model’s test R-squared of 0.3486,
 indicating that the cost of revenue ratio, operating expense ratio, and interest
 expense ratio collectively explain approximately 34.86% of the variation in Walmart’s
-net income margin in the test dataset. The remaining variation may be
-18 A. Atchoe.
-attributable to other income statement components not included in the model,
-as well as to factors not captured by the selected predictors.
-Further support for the observation that the cost of revenue ratio, operating
-expense ratio, and interest expense ratio have limited explanatory power over
-the variation in net income margin can be obtained by analyzing the quarterly
-growth rates of net income margin, total expense ratio, and total revenue. In
-figure 20, total revenue growth rates remained within a range of approximately
+net income margin in the test dataset. The remaining variation may be attributable to other income statement components not included in the model, as well as to factors not captured by the selected predictors.
+Further support for the observation that the cost of revenue ratio, operating expense ratio, and interest expense ratio have limited explanatory power over the variation in net income margin can be obtained by analyzing the quarterly growth rates of net income margin, total expense ratio, and total revenue. In
+**Figure 4**, total revenue growth rates remained within a range of approximately
 -8% to 8%, while the growth rates of the total expense ratio, calculated as
 the sum of the cost of revenue, operating expense, and interest expense ratios,
 ranged between -2% and 3%. In contrast, net income margin experienced disproportionate
@@ -354,9 +348,9 @@ the regression results, which indicate that the selected expense ratios have
 limited predictive power for Walmart’s net income margin.
 Costco, the second-largest retailer among the companies selected for this study,
 generated approximately $1.25 trillion in cumulative revenue from the first quarter
-of 2022 through the third quarter of 2026 per figure 13. Costco operates with
+of 2022 through the third quarter of 2026 per **figure 1**. Costco operates with
 lower markups on its products compared to Walmart, as reflected in its relatively
-high cost of revenue ratio observed in figure 16, which remained within a
+high cost of revenue ratio observed in **figure 5**, which remained within a
 narrow range of 86.8% to 88.2%. With its cost of revenue ratio approximately
 12 percentage points higher than Walmart’s, Costco maintains a significantly
 lower operating expense ratio, ranging from 8.37% to 9.41%. Consequently, the
@@ -367,7 +361,7 @@ Costco’s gross profit margin, operating income margin, and net income margin
 shown in figure 16 remained relatively stable throughout the period of study.
 This stability is also reflected in the reasonable growth rates of its total expense
 ratio and the similar growth patterns observed in total revenue and net income
-margin visualized in figure 21. Furthermore, the growth rate of net income margin
+margin visualized in **figure 6**. Furthermore, the growth rate of net income margin
 remained within a reasonable range relative to the growth rates of total
 revenue and total expense ratio. These observations suggest that Costco’s cost
 of revenue ratio, operating expense ratio, and interest expense ratio explain a
@@ -375,68 +369,83 @@ substantial portion of the variation in its net income margin. This finding is c
 with the model’s test R-squared of 0.8579, indicating strong predictive
 performance on the test dataset.
 Target, Dollar General, and Dollar Tree generated cumulative revenue of approximately
-$814.33 billion(figure 13), representing about 15.5% of the combined
+$814.33 billion(**figure 1**), representing about 15.5% of the combined
 revenue generated by the five selected companies. For all three companies, the
 cost of revenue ratio, operating expense ratio, and interest expense ratio collectively
 account for a substantial portion of the variation in net income margin.
-Title Suppressed Due to Excessive Length 19
 This is reflected in their relatively strong predictive performance, with the lowest
 test dataset R-squared among the three companies being 0.7584.
 Target, the largest of these three companies, maintained a cost of revenue
-ratio ranging from 66.3% to 77.4%(figure 17), representing a wider range than
+ratio ranging from 66.3% to 77.4%(**figure 7**), representing a wider range than
 those observed for Walmart and Costco. Its operating expense ratio, interest expense
 ratio, gross profit margin, operating profit margin, and net income margin
 also exhibited considerable variation. However, these measures generally moved
 in tandem. This relationship is also supported by the growth rates of total revenue,
-net income margin, and total expense ratio. Periods of substantial increases
+net income margin, and total expense ratio(**figure 8**). Periods of substantial increases
 in net income margin were accompanied by corresponding decreases in the total
 expense ratio, suggesting a relationship between changes in expenses and
 profitability.
 Dollar General operates with slightly higher product markups than Walmart,
 as reflected in its cost of revenue ratio, which ranged from 67.40% to
-71.17%(figure 18). Its operating expense ratio was also higher than Walmart’s,
-ranging from 21.71% to 26.55%(figure 18). Meanwhile, its interest expense ratio
-remained between 0.3% and 1%(figure 18). Operating profit margin and net
+71.17%(**figure 9**). Its operating expense ratio was also higher than Walmart’s,
+ranging from 21.71% to 26.55%(**figure 9**). Meanwhile, its interest expense ratio
+remained between 0.3% and 1%. Operating profit margin and net
 income margin generally followed a pattern similar to gross profit margin, although
 they exhibited wider fluctuations. This may be partly attributable to the
 relatively wide range in its operating expense ratio compared to its cost of revenue
 ratio. Despite some substantial increases in net income margin, including
-quarterly growth rates of 43%, 47.2%, and 102.4%(figure 23), net income margin
+quarterly growth rates of 43%, 47.2%, and 102.4%(**figure 10**), net income margin
 and total revenue growth generally followed similar patterns, complemented by
 an opposing pattern in the total expense ratio.
 Dollar Tree’s gross profit margin, operating profit margin, and net income
-margin presented in figure 19 generally exhibited relatively consistent relationships
+margin presented in **figure 11** generally exhibited relatively consistent relationships
 before and after the first quarter of 2025. During these periods, changes
 in profitability margins reflected the movements in their related expense ratios.
 However, in the first quarter of 2025, Dollar Tree recorded a decline in net income
-margin exceeding 1,000%(figure 24), despite reasonable increases in gross profit
+margin exceeding 1,000%(**figure 12**), despite reasonable increases in gross profit
 margin and operating profit margin. This suggests that an item below operating
 income may have significantly influenced the net income reported for that period.
 This unusual movement may partly explain why Dollar Tree recorded the
 lowest test R-squared among the three companies, at 0.7584.
 The majority of the training and test dataset residuals are relatively close
-to zero, with no clearly observable patterns as shown in figures 25 to 29. Furthermore,
+to zero, with no clearly observable patterns as shown in **figures 13 to 17**. Furthermore,
 most pairs of actual and predicted values are located relatively close
-to the line of best fit in figures 30 to 34. These observations provide additional
+to the line of best fit in **figures 18 to 22**. These observations provide additional
 support for the regression results discussed earlier.
 In conclusion, the cost of revenue ratio, operating expense ratio, and interest
 expense ratio have varying levels of influence on net income margin depending
 on which of the five selected S&P 500 consumer staples retailers is being considered.
 The findings also highlight an important characteristic of these companies:
 other income and expense items, particularly those not directly related to core
-operations, may contribute to fluctuations in net income margin. Since the com20
-A. Atchoe.
-panies differ in the extent to which they generate income outside their core
-operations, net income margin may not provide a consistent basis for comparing
-their operating profitability.
+operations, may contribute to fluctuations in net income margin. Since the companies differ in the extent to which they generate income outside their core operations, net income margin may not provide a consistent basis for comparing their operating profitability.
 This raises an important question: Is net income margin sufficiently standardized
 to serve as a reliable metric for comparing the profitability of these companies?
 Although net income margin provides a common measure of profitability,
 differences in operating structures and non-operating income and expenses may
 limit the comparability of this metric across companies.
 
-![Figure 1](Fundamental-Analysis-and-Earnings-Modeling\image\collective_REP.png)
-![Figure 2](Fundamental-Analysis-and-Earnings-Modeling\image\All_Trend.png)
-![Figure 1](Fundamental-Analysis-and-Earnings-Modeling\image\collective_REP.png)
-![Figure 1](Fundamental-Analysis-and-Earnings-Modeling\image\collective_REP.png)
+![Figure 1](image\collective_REP.png)
+![Figure 2](image\All_Trend.png)
+![Figure 3](image\WMT_margin.png)
+![Figure 4](image\WMT_rate.png)
+![Figure 5](image\COST_margin.png)
+![Figure 6](image\COST_rate.png)
+![Figure 7](image\TGT_margin.png)
+![Figure 8](image\TGT_rate.png)
+![Figure 9](image\DG_margin.png)
+![Figure 10](image\DG_rate.png)
+![Figure 11](image\DLTR_margin.png)
+![Figure 12](image\DLTR_rate.png)
+![Figure 13](image\WMTR.png)
+![Figure 14](image\COSTR.png)
+![Figure 15](image\TGTR.png)
+![Figure 16](image\DGR.png)
+![Figure 17](image\DLTRR.png)
+![Figure 18](image\WMTP.png)
+![Figure 19](image\COSTP.png)
+![Figure 20](image\TGTP.png)
+![Figure 21](image\DGP.png)
+![Figure 22](image\DLTRP.png)
+
+
 
