@@ -424,28 +424,49 @@ Although net income margin provides a common measure of profitability,
 differences in operating structures and non-operating income and expenses may
 limit the comparability of this metric across companies.
 
-![Figure 1](image\collective_REP.png)
-![Figure 2](image\All_Trend.png)
-![Figure 3](image\WMT_margin.png)
-![Figure 4](image\WMT_rate.png)
-![Figure 5](image\COST_margin.png)
-![Figure 6](image\COST_rate.png)
-![Figure 7](image\TGT_margin.png)
-![Figure 8](image\TGT_rate.png)
-![Figure 9](image\DG_margin.png)
-![Figure 10](image\DG_rate.png)
-![Figure 11](image\DLTR_margin.png)
-![Figure 12](image\DLTR_rate.png)
-![Figure 13](image\WMTR.png)
-![Figure 14](image\COSTR.png)
-![Figure 15](image\TGTR.png)
-![Figure 16](image\DGR.png)
-![Figure 17](image\DLTRR.png)
-![Figure 18](image\WMTP.png)
-![Figure 19](image\COSTP.png)
-![Figure 20](image\TGTP.png)
-![Figure 21](image\DGP.png)
-![Figure 22](image\DLTRP.png)
+![Figure 1](./image/collective_REP.png)
+
+![Figure 2](./image/All_Trend.png)
+
+![Figure 3](./image/WMT_margin.png)
+
+![Figure 4](./image/WMT_rate.png)
+
+![Figure 5](./image/COST_margin.png)
+
+![Figure 6](./image/COST_rate.png)
+
+![Figure 7](./image/TGT_margin.png)
+
+![Figure 8](./image/TGT_rate.png)
+
+![Figure 9](./image/DG_margin.png)
+
+![Figure 10](./image/DG_rate.png)
+
+![Figure 11](./image/DLTR_margin.png)
+
+![Figure 12](./image/DLTR_rate.png)
+
+![Figure 13](./image/WMTR.png)
+
+![Figure 14](./image/COSTR.png)
+
+![Figure 15](./image/TGTR.png)
+
+![Figure 16](./image/DGR.png)
+
+![Figure 17](./image/DLTRR.png)
+
+![Figure 18](./image/WMTP.png)
+
+![Figure 19](./image/COSTP.png)
+
+![Figure 20](./image/TGTP.png)
+
+![Figure 21](./image/DGP.png)
+
+![Figure 22](./image/DLTRP.png)
 
 
 
