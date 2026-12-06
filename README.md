@@ -77,14 +77,14 @@ Note:- Commit and push project changes to GitHub regularly to keep the local pro
   - Add a ticker column to identify each company's financial records.
   - Combine the cleaned datasets of the five companies into one consolidated dataset.
   - Export the consolidated dataset as a CSV file and save it in the `data/processed/` folder.
-  - Detailed steps for cleaning the five year dataset is presented in [analysis_data_prep](src\fundamentals\analysis_data_prep.py)
+  - Detailed steps for cleaning the five year dataset is presented in [analysis_data_prep](./src/fundamentals/analysis_data_prep.py)
 - For the twenty-year datasets:
   - Save each cleaned dataset as an individual CSV file in the `data/processed/` folder.
-  - Detailed steps for cleaning the twenty year dataset is presented in [regression_data_prep](src\fundamentals\regression_data_prep.py)
+  - Detailed steps for cleaning the twenty year dataset is presented in [regression_data_prep](./src/fundamentals/regression_data_prep.py)
 
 At the end of this process, six processed CSV files are available: one consolidated dataset for fundamental analysis and five individual datasets for regression modeling.
 
-![Data Cleaning Workflow](image\data_cleaning_workflow.png)
+![Data Cleaning Workflow](./image/data_cleaning_workflow.png)
 
 ### Step 8: Create the DuckDB Database
 
@@ -96,7 +96,7 @@ At the end of this process, six processed CSV files are available: one consolida
 - Load the consolidated financial dataset into the `all_analysis_data` table.
 - Use the ticker column to establish the relationship between the two tables.
 - Save the database file in the `data/database/` folder.
-- Detailed steps for cleaning the five year dataset is presented in [database_creation](src\fundamentals\database_creation.py)
+- Detailed steps for cleaning the five year dataset is presented in [database_creation](./src/fundamentals/database_creation.py)
 
 ### Step 9: Connect the Database to Tableau and Perform Fundamental Analysis
 
@@ -119,7 +119,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 10: Prepare the Regression Datasets and Select the Modeling Variables
 
-[Exploratory Data Analysis](notebooks\EDA.ipynb)
+[Exploratory Data Analysis](./notebooks/EDA.ipynb)
 - Load the five individual twenty-year processed CSV files into Python using Pandas.
 - Initially, consider Net Income as the dependent variable and the following income statement items as independent variables:
   - Total Revenue
@@ -141,7 +141,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 11: Identify Outliers and Split the Data
 
-[Machine Learning Data Prep](notebooks\ML.ipynb)
+[Machine Learning Data Prep](./notebooks/ML.ipynb)
 - Use the Interquartile Range (IQR) method to identify outliers in the Net Income Margin variable.
 - Calculate the first quartile (Q1), third quartile (Q3), and interquartile range (IQR).
 - Calculate the lower and upper boundaries using the following formulas:
@@ -162,7 +162,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 12: Develop and Evaluate the Regression Models
 
-[Regression Modeling](notebooks\ML.ipynb)
+[Regression Modeling](./notebooks/ML.ipynb)
 - Use the training datasets to develop company-specific regression models.
 - Apply the following regression algorithms:
   - Multiple Linear Regression
@@ -180,7 +180,7 @@ At the end of this process, six processed CSV files are available: one consolida
 
 ### Step 13: Deployment of Regression Models
 
-[Webpage Syntax](docs\index.html)
+[Webpage Syntax](./docs/index.html)
 The regression model was deployed through an interactive webpage published using GitHub Pages. The following activities were performed:
 - Use HTML and JavaScript, with assistance from ChatGPT, to create an interactive interface for the regression models.
 - Add functionality that allows users to select a company and enter the cost of revenue ratio, operating expense ratio, and interest expense ratio to estimate its net income margin.
